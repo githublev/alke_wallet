@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 400px; margin: auto; text-align: center;">
+    <h2>Bienvenidos a Alke Wallet</h2>
+    <p style="opacity: 0.7;">Gestiona tus finanzas con elegancia</p>
+    
+    <form method="post" style="margin-top: 2rem;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Iniciar Sesión</button>
+    </form>
+    
+    <div style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.6;">
+        ¿No tienes cuenta? Contacta al administrador.
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Detalles de la Cuenta</h2>
+    <div style="margin: 2rem 0; line-height: 2;">
+        <p><strong>Número de Cuenta:</strong> {{ object.numero_cuenta }}</p>
+        <p><strong>Propietario:</strong> {{ object.cliente }}</p>
+        <p><strong>Moneda:</strong> {{ object.get_moneda_display }}</p>
+        <p><strong>Saldo Actual:</strong> {{ object.saldo }}</p>
+    </div>
+    
+    <h3>Últimas Transacciones</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Tipo</th>
+                <th>Monto</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tx in object.transacciones.all %}
+            <tr>
+                <td>{{ tx.fecha|date:"d/m/Y H:i" }}</td>
+                <td>{{ tx.get_tipo_display }}</td>
+                <td>{{ tx.monto }}</td>
+                <td>{{ tx.descripcion }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No hay transacciones registradas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+        <a href="{% url 'cuenta_update' object.pk %}" class="btn btn-primary">Editar Cuenta</a>
+        <a href="{% url 'cuenta_delete' object.pk %}" class="btn btn-danger">Eliminar Cuenta</a>
+        <a href="{% url 'cuenta_list' %}" class="btn" style="background: rgba(255,255,255,0.1); color: white;">Volver</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: auto; text-align: center;">
+    <h1 style="color: #ef4444;">¿Eliminar Cuenta?</h1>
+    <p>¿Estás seguro de que deseas eliminar la cuenta <strong>{{ object.numero_cuenta }}</strong>?</p>
+    <p style="font-size: 0.9rem; opacity: 0.7;">Esta acción no se puede deshacer y se perderá todo el historial de transacciones.</p>
+    
+    <form method="post" style="margin-top: 2rem;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, eliminar definitivamente</button>
+        <a href="{% url 'cuenta_detail' object.pk %}" class="btn" style="background: rgba(255,255,255,0.1); color: white; margin-left: 1rem;">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

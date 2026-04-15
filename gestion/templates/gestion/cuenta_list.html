@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>Mis Cuentas Digitáles</h1>
+        <a href="{% url 'cuenta_create' %}" class="btn btn-primary">+ Nueva Cuenta</a>
+    </div>
+    
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Número de Cuenta</th>
+                <th>Moneda</th>
+                <th>Saldo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cuenta in cuentas %}
+            <tr>
+                <td>{{ cuenta.numero_cuenta }}</td>
+                <td>{{ cuenta.moneda }}</td>
+                <td>{{ cuenta.saldo }}</td>
+                <td>
+                    <a href="{% url 'cuenta_detail' cuenta.pk %}" style="color: #818cf8;">Ver</a> | 
+                    <a href="{% url 'cuenta_update' cuenta.pk %}" style="color: #c084fc;">Editar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No tienes cuentas registradas aún.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
